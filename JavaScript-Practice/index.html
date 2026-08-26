@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JavaScript Practice</title>
+
+    
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>JavaScript Practice Programs</h1>
+
+        <button onclick="employeeSalary()">
+            1. Employee Salary
+        </button>
+
+        <button onclick="dataTypes()">
+            2. Data Types
+        </button>
+
+        <button onclick="shoppingCart()">
+            3. Shopping Cart
+        </button>
+
+        <button onclick="studentGrade()">
+            4. Student Grade
+        </button>
+
+        <button onclick="largestNumber()">
+            5. Largest Number
+        </button>
+
+        <button onclick="filterEmployees()">
+            6. Filter Employees
+        </button>
+
+        <button onclick="priceCalculation()">
+            7. Price Calculation
+        </button>
+
+        <button onclick="employeeObject()">
+            8. Employee Object
+        </button>
+
+        <button onclick="highestPaidEmployee()">
+            9. Highest Paid Employee
+        </button>
+
+        <button onclick="studentResult()">
+            10. Student Result
+        </button>
+
+        <div id="output">
+            Click any button to see the output.
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // ============================================
+        // 1. Employee Salary Calculator
+        // ============================================
+
+        function employeeSalary() {
+
+            let employeeName = "Rahul";
+            let basicSalary = 30000;
+
+            let hra = basicSalary * 20 / 100;
+            let da = basicSalary * 10 / 100;
+
+            let grossSalary = basicSalary + hra + da;
+
+            let tax = grossSalary * 5 / 100;
+
+            let finalSalary = grossSalary - tax;
+
+            let result = `
+Employee Salary Calculator
+
+Employee Name: ${employeeName}
+Basic Salary: ₹${basicSalary}
+HRA: ₹${hra}
+DA: ₹${da}
+Gross Salary: ₹${grossSalary}
+Tax: ₹${tax}
+Final Salary: ₹${finalSalary}
+            `;
+
+            document.getElementById("output").innerText = result;
+
+            console.log(result);
+        }
+
+
+        // ============================================
+        // 2. Data Types
+        // ============================================
+
+        function dataTypes() {
+
+            let name = "Rahul";
+            let age = 25;
+            let salary = 45000.50;
+            let isEmployee = true;
+
+            let skills = ["JavaScript", "HTML", "CSS"];
+
+            let employee = {
+                name: "Rahul",
+                age: 25
+            };
+
+            let value = null;
+
+            let result = `
+Data Type Investigation
+
+Name: ${name}
+Data Type: ${typeof name}
+
+Age: ${age}
+Data Type: ${typeof age}
+
+Salary: ${salary}
+Data Type: ${typeof salary}
+
+Is Employee: ${isEmployee}
+Data Type: ${typeof isEmployee}
+
+Skills: ${skills}
+Data Type: ${typeof skills}
+
+Employee: ${JSON.stringify(employee)}
+Data Type: ${typeof employee}
+
+Value: ${value}
+Data Type: ${typeof value}
+            `;
+
+            document.getElementById("output").innerText = result;
+
+            console.log(result);
+        }
+
+
+        // ============================================
+        // 3. Shopping Cart
+        // ============================================
+
+        function calculateTotal(price, quantity, discount) {
+
+            let subtotal = price * quantity;
+
+            let discountAmount =
+                subtotal * discount / 100;
+
+            let finalAmount =
+                subtotal - discountAmount;
+
+            return finalAmount;
+        }
+
+
+        function shoppingCart() {
+
+            let price = 1000;
+            let quantity = 3;
+            let discount = 10;
+
+            let subtotal = price * quantity;
+
+            let discountAmount =
+                subtotal * discount / 100;
+
+            let finalAmount =
+                calculateTotal(price, quantity, discount);
+
+            let result = `
+Shopping Cart
+
+Price: ₹${price}
+Quantity: ${quantity}
+Discount: ${discount}%
+
+Subtotal: ₹${subtotal}
+Discount Amount: ₹${discountAmount}
+
+Final Amount: ₹${finalAmount}
+            `;
+
+            document.getElementById("output").innerText = result;
+
+            console.log(result);
+        }
+
+
+        // ============================================
+        // 4. Student Grade
+        // ============================================
+
+        function calculateGrade(
+            mark1,
+            mark2,
+            mark3,
+            mark4,
+            mark5
+        ) {
+
+            let average =
+                (mark1 + mark2 + mark3 + mark4 + mark5) / 5;
+
+            if (average >= 80) {
+                return "A";
+            }
+
+            else if (average >= 60) {
+                return "B";
+            }
+
+            else if (average >= 50) {
+                return "C";
+            }
+
+            else if (average >= 40) {
+                return "D";
+            }
+
+            else {
+                return "F";
+            }
+        }
+
+
+        function studentGrade() {
+
+            let grade =
+                calculateGrade(80, 75, 90, 85, 70);
+
+            let result = `
+Student Grade System
+
+Marks:
+80
+75
+90
+85
+70
+
+Grade: ${grade}
+            `;
+
+            document.getElementById("output").innerText = result;
+
+            console.log(result);
+        }
+
+
+        // ============================================
+        // 5. Largest Number
+        // ============================================
+
+        function largestNumber() {
+
+            let numbers =
+                [25, 78, 12, 90, 45, 67];
+
+            let largest = numbers[0];
+
+            for (let i = 1; i < numbers.length; i++) {
+
+                if (numbers[i] > largest) {
+
+                    largest = numbers[i];
+
+                }
+            }
+
+            let result = `
+Largest Number
+
+Numbers:
+${numbers.join(", ")}
+
+Largest Number: ${largest}
+            `;
+
+            document.getElementById("output").innerText = result;
+
+            console.log(result);
+        }
+
+
+        // ============================================
+        // 6. Filter Employees
+        // ============================================
+
+        function filterEmployees() {
+
+            let employees = [
+
+                {
+                    name: "Rahul",
+                    salary: 45000
+                },
+
+                {
+                    name: "Ananya",
+                    salary: 60000
+                },
+
+                {
+                    name: "Priya",
+                    salary: 75000
+                },
+
+                {
+                    name: "Amit",
+                    salary: 40000
+                },
+
+                {
+                    name: "Sneha",
+                    salary: 55000
+                }
+
+            ];
+
+
+            let highSalaryEmployees =
+                employees.filter(
+                    employee => employee.salary > 50000
+                );
+
+
+            let result =
+                "Employees earning more than ₹50,000\n\n";
+
+
+            highSalaryEmployees.forEach(employee => {
+
+                result +=
+                    `Name: ${employee.name}
+Salary: ₹${employee.salary}
+
+`;
+
+            });
+
+
+            document.getElementById("output").innerText =
+                result;
+
+            console.log(highSalaryEmployees);
+        }
+
+
+        // ============================================
+        // 7. filter + map + reduce
+        // ============================================
+
+        function priceCalculation() {
+
+            let prices =
+                [1000, 2500, 500, 4000, 1500];
+
+
+            // Step 1: filter()
+
+            let filteredPrices =
+                prices.filter(price => price > 1000);
+
+
+            // Step 2: map()
+
+            let discountedPrices =
+                filteredPrices.map(price => {
+
+                    return price -
+                        (price * 10 / 100);
+
+                });
+
+
+            // Step 3: reduce()
+
+            let finalTotal =
+                discountedPrices.reduce(
+                    (total, price) => {
+
+                        return total + price;
+
+                    },
+                    0
+                );
+
+
+            let result = `
+Price Calculation
+
+Original Prices:
+${prices.join(", ")}
+
+Prices Above ₹1000:
+${filteredPrices.join(", ")}
+
+After 10% Discount:
+${discountedPrices.join(", ")}
+
+Final Total:
+₹${finalTotal}
+            `;
+
+
+            document.getElementById("output").innerText =
+                result;
+
+            console.log(result);
+        }
+
+
+        // ============================================
+        // 8. Employee Object
+        // ============================================
+
+        function employeeObject() {
+
+            let employee = {
+
+                name: "Rahul",
+
+                age: 25,
+
+                department: "IT",
+
+                salary: 50000,
+
+                skills: [
+                    "JavaScript",
+                    "HTML",
+                    "CSS"
+                ]
+
+            };
+
+
+            let result = `
+Employee Management
+
+Name: ${employee.name}
+
+Age: ${employee.age}
+
+Department: ${employee.department}
+
+Salary: ₹${employee.salary}
+
+Skills:
+${employee.skills.join(", ")}
+            `;
+
+
+            document.getElementById("output").innerText =
+                result;
+
+            console.log(employee);
+        }
+
+
+        // ============================================
+        // 9. Highest Paid Employee
+        // ============================================
+
+        function highestPaidEmployee() {
+
+            let employees = [
+
+                {
+                    name: "Rahul",
+                    salary: 50000
+                },
+
+                {
+                    name: "Ananya",
+                    salary: 75000
+                },
+
+                {
+                    name: "Priya",
+                    salary: 65000
+                },
+
+                {
+                    name: "Amit",
+                    salary: 90000
+                }
+
+            ];
+
+
+            let highestPaid =
+                employees[0];
+
+
+            for (
+                let i = 1;
+                i < employees.length;
+                i++
+            ) {
+
+                if (
+                    employees[i].salary >
+                    highestPaid.salary
+                ) {
+
+                    highestPaid =
+                        employees[i];
+
+                }
+
+            }
+
+
+            let result = `
+Highest Paid Employee
+
+Name: ${highestPaid.name}
+
+Salary: ₹${highestPaid.salary}
+            `;
+
+
+            document.getElementById("output").innerText =
+                result;
+
+            console.log(highestPaid);
+        }
+
+
+        // ============================================
+        // 10. Student Result System
+        // ============================================
+
+        function studentResult() {
+
+            let students = [
+
+                {
+                    name: "Rahul",
+                    marks: [80, 75, 90]
+                },
+
+                {
+                    name: "Ananya",
+                    marks: [95, 88, 92]
+                },
+
+                {
+                    name: "Amit",
+                    marks: [60, 55, 70]
+                }
+
+            ];
+
+
+            let result =
+                "Student Result System\n\n";
+
+
+            students.forEach(student => {
+
+
+                // Calculate Total
+
+                let total =
+                    student.marks.reduce(
+                        (sum, mark) => {
+
+                            return sum + mark;
+
+                        },
+                        0
+                    );
+
+
+                // Calculate Average
+
+                let average =
+                    total / student.marks.length;
+
+
+                // Calculate Grade
+
+                let grade;
+
+                if (average >= 80) {
+
+                    grade = "A";
+
+                }
+
+                else if (average >= 60) {
+
+                    grade = "B";
+
+                }
+
+                else if (average >= 50) {
+
+                    grade = "C";
+
+                }
+
+                else if (average >= 40) {
+
+                    grade = "D";
+
+                }
+
+                else {
+
+                    grade = "F";
+
+                }
+
+
+                result +=
+                    `Name: ${student.name}
+Marks: ${student.marks.join(", ")}
+Total: ${total}
+Average: ${average.toFixed(2)}
+Grade: ${grade}
+
+----------------------------
+
+`;
+
+            });
+
+
+            document.getElementById("output").innerText =
+                result;
+
+            console.log(result);
+        }
+
+    </script>
+
+</body>
+</html>
